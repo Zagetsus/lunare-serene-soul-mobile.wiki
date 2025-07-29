@@ -26,13 +26,13 @@ O projeto tem como missão criar uma solução **acessível**, **segura** e **mo
 
 ## 📚 Especificações
 
-Documento | Link
--- | --
-✅ [Requisitos Não Funcionais](https://github.com/Zagetsus/lunare-serene-soul-mobile/wiki/Non%E2%80%90Functional-Requirements) | Detalha os critérios de performance, usabilidade e segurança
-✅ [Tecnologias Utilizadas](https://github.com/Zagetsus/lunare-serene-soul-mobile/wiki/Technologies-Used) | Lista as libs, padrões, stacks e ferramentas
-✅ [Modelo Inicial de Dados](https://github.com/Zagetsus/lunare-serene-soul-mobile/wiki/Initial-Data-Model) | Diagrama da estrutura de entidades no app
-✅ [Desenho Arquitetural](https://github.com/Zagetsus/lunare-serene-soul-mobile/wiki/Architectural-Drawing) | Estrutura em camadas baseada em DDD
-🛠️ [Análise Técnica Inicial](https://github.com/Zagetsus/lunare-serene-soul-mobile/wiki/Initial-Technical-Analysis) | Detalhamento da abordagem e soluções planejadas
+| Documento                                                             | Link                                                          |
+| ----------------------------------------------------------------------| ------------------------------------------------------------- |
+| ✅ [Requisitos Não Funcionais](./Non%E2%80%90Functional-Requirements) | Detalha os critérios de performance, usabilidade e segurança  |
+| ✅ [Tecnologias Utilizadas](./Technologies-Used)                      | Lista as libs, padrões, stacks e ferramentas                  |
+| ✅ [Modelo Inicial de Dados](./Initial-Data-Model)                    | Diagrama da estrutura de entidades no app                     |
+| ✅ [Desenho Arquitetural](./Architectural-Drawing)                    | Estrutura em camadas baseada em DDD                           |
+| 🛠️ [Análise Técnica Inicial](./Initial-Technical-Analysis)            | Detalhamento da abordagem e soluções planejadas               |
 
 ---
 
