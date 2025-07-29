@@ -2,8 +2,6 @@
 
 Esta seção documenta as necessidades iniciais identificadas para o desenvolvimento do app **Serene Soul**, com base nas dores do público-alvo, funcionalidades esperadas e fluxos planejados.
 
----
-
 ## 🎯 Objetivo do App
 
 Criar um aplicativo de apoio emocional e saúde mental, com foco em pessoas que enfrentam ansiedade, depressão e momentos difíceis. O app deve permitir que o usuário:
@@ -21,7 +19,7 @@ Criar um aplicativo de apoio emocional e saúde mental, com foco em pessoas que 
 - Usuários que enfrentam quadros de ansiedade, depressão ou momentos emocionais instáveis;
 - Pessoas com pouco acesso a terapia ou acompanhamento psicológico.
 
----
+
 
 ## 📲 Funcionalidades Identificadas
 
@@ -63,7 +61,7 @@ Criar um aplicativo de apoio emocional e saúde mental, com foco em pessoas que 
 4. Pode revisar os próprios registros (futuro: gráficos e histórico).
 5. Tudo funciona offline.
 
----
+
 
 ## 🛑 Limitações Iniciais
 
@@ -71,7 +69,7 @@ Criar um aplicativo de apoio emocional e saúde mental, com foco em pessoas que 
 - Dados ficam 100% armazenados localmente.
 - Não haverá gráficos ou estatísticas visuais neste primeiro momento.
 
----
+
 
 ## 🗂️ Técnicas de Levantamento Utilizadas
 
