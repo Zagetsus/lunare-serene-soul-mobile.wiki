@@ -1,9 +1,9 @@
-# 🛠 Tecnologias Utilizadas
+# Tecnologias Utilizadas
 
 Este documento descreve as tecnologias, bibliotecas e ferramentas adotadas no desenvolvimento do app **Serene Soul**, bem como as boas práticas de engenharia de software aplicadas ao projeto.
 
 
-## 📱 Flutter
+##  Flutter
 
 Framework principal para desenvolvimento do app, escolhido por permitir:
 
@@ -13,7 +13,7 @@ Framework principal para desenvolvimento do app, escolhido por permitir:
 - UI moderna e responsiva.
 
 
-## 🔣 Linguagem
+## Linguagem
 
 - **Dart**: linguagem moderna e enxuta utilizada pelo Flutter, com suporte a orientação a objetos, null safety e programação funcional.
 
@@ -42,7 +42,6 @@ Framework principal para desenvolvimento do app, escolhido por permitir:
 | `intl` | Suporte à internacionalização e formatação de datas |
 | `equatable` | Comparações seguras de objetos (em states/events) |
 
----
 
 ## 🧪 Testes
 
@@ -50,7 +49,6 @@ Framework principal para desenvolvimento do app, escolhido por permitir:
 - `mockito` ou `mocktail`: para mocks de dependências.
 - `integration_test`: para testes de fluxo de tela.
 
----
 
 ## 🎨 Design System
 
