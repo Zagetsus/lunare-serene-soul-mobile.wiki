@@ -10,7 +10,7 @@ This section describes the technical and visual design of the **Serene Soul** ap
 * Soft color palette: white, gray, black, and occasional touches of lavender or mint green.
 * Linear vector icons in a flat style.
 * Emojis used to enhance emotional identification (e.g., 😫, 😢, 😐, 🙂, 😄).
-* Readable sans-serif typography: fonts like **Nunito** or **Lato**.
+* Readable sans-serif typography: fonts like **Karma** or **Lato**.
 
 
 
