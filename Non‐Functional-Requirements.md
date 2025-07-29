@@ -1,68 +1,69 @@
-# Requisitos Não Funcionais
+# Non-Functional Requirements
 
-Esta seção apresenta os requisitos não funcionais do app **Serene Soul**, que definem padrões de qualidade, segurança, desempenho e usabilidade da aplicação.
+This section presents the non-functional requirements of the **Serene Soul** app, which define standards for quality, security, performance, and usability of the application.
 
 
 
 ## ⚡ Performance
 
-- O tempo médio de carregamento das telas principais deve ser inferior a **1,5 segundos**.
-- O app deve rodar de forma fluida em dispositivos com pelo menos **2GB de RAM** (Android/iOS).
-- O tamanho final do APK/IPA não deve ultrapassar **50MB**, evitando dependências desnecessárias.
-- Operações locais como salvar ou consultar dados devem ocorrer em **menos de 200ms**.
+* The average loading time of the main screens must be under **1.5 seconds**.
+* The app must run smoothly on devices with at least **2GB of RAM** (Android/iOS).
+* The final APK/IPA size must not exceed **50MB**, avoiding unnecessary dependencies.
+* Local operations such as saving or retrieving data must occur in **under 200ms**.
 
 
 
-## 🔐 Segurança
+## 🔐 Security
 
-- As senhas dos usuários devem ser criptografadas com **algoritmo de hash seguro** (ex: bcrypt ou equivalente).
-- As informações sensíveis (como registros do diário) não devem ser armazenadas localmente sem criptografia.
-- O app deve garantir **login seguro via HTTPS**, mesmo que utilize autenticação local.
-- O código-fonte não deve expor **chaves de API**, tokens ou dados sensíveis no client.
-
-
-
-## 🧠 Usabilidade
-
-- Interface minimalista, intuitiva e com contraste adequado para pessoas com dificuldade visual.
-- Os botões devem ter **tamanho mínimo de toque (48x48dp)**.
-- Textos com alta legibilidade: fontes claras, espaçamento adequado e hierarquia visual.
-- Deve haver feedback visual e sonoro (opcional) para ações do usuário.
+* User passwords must be encrypted using a **secure hash algorithm** (e.g., bcrypt or equivalent).
+* Sensitive information (such as journal entries) must not be stored locally without encryption.
+* The app must ensure **secure login via HTTPS**, even when using local authentication.
+* The source code must not expose **API keys**, tokens, or sensitive data on the client side.
 
 
 
-## 🌐 Conectividade e Funcionalidade Offline
+## 🧠 Usability
 
-- O app será desenvolvido com foco **offline-first**: o usuário poderá utilizar funcionalidades principais sem conexão.
-- O **Diário de Emoções**, frases e conteúdos salvos devem estar disponíveis offline.
-- Quando houver conexão, os dados devem ser sincronizados automaticamente (futuramente).
-- O app deve detectar ausência de internet e exibir mensagens claras, evitando falhas silenciosas.
-- Dados locais serão armazenados com persistência segura usando **Hive**, **WatermelonDB**, **Isar** ou outro banco local apropriado.
-- Deve existir política de fallback em casos de erro na sincronização.
+* Minimalist and intuitive interface with appropriate contrast for users with visual impairments.
+* Buttons must have a **minimum touch size of 48x48dp**.
+* Highly readable text: clear fonts, proper spacing, and visual hierarchy.
+* Visual and (optional) sound feedback should be provided for user actions.
 
 
 
-## 📱 Compatibilidade
+## 🌐 Connectivity and Offline Functionality
 
-- Compatível com:
-  - Android 8.0 (API 26) ou superior
-  - iOS 13 ou superior
-- Deve funcionar bem em celulares e tablets, com layouts responsivos.
-- Comportamento consistente mesmo em modo de economia de bateria.
-
-
-
-## 🔁 Manutenibilidade
-
-- O projeto seguirá arquitetura em **DDD** com separação clara de camadas (UI, application, domain, infra).
-- Código organizado de forma modular e reutilizável.
-- Testes automatizados devem cobrir no mínimo **80% da lógica de negócio**.
-- O app deve permitir **evolução fácil** de funcionalidades como sincronização futura, notificações, etc.
+* The app will follow an **offline-first** approach: users will be able to access main features without an internet connection.
+* The **Emotion Journal**, inspirational quotes, and saved content must be available offline.
+* When online, data should be synchronized automatically (in future versions).
+* The app must detect lack of internet connection and display clear messages, avoiding silent failures.
+* Local data will be securely persisted using **Hive**, **WatermelonDB**, **Isar**, or another suitable local database.
+* A fallback policy must exist for synchronization errors.
 
 
 
-## 📊 Monitoramento e Logs (futuro)
+## 📱 Compatibility
 
-- Deve ser possível capturar erros e eventos inesperados com ferramenta de observabilidade (ex: **Firebase Crashlytics**, **Sentry**).
-- Os logs locais devem ser gerados apenas em modo debug, com opção de limpeza programada.
-- Logs devem **nunca incluir dados sensíveis do usuário**.
+* Compatible with:
+
+  * Android 8.0 (API 26) or higher
+  * iOS 13 or higher
+* Must work well on both phones and tablets, with responsive layouts.
+* Consistent behavior even in battery saver mode.
+
+
+
+## 🔁 Maintainability
+
+* The project will follow a **DDD architecture** with clear separation of layers (UI, application, domain, infra).
+* Code must be modular and reusable.
+* Automated tests must cover at least **80% of the business logic**.
+* The app must allow **easy evolution** of features like future synchronization, notifications, etc.
+
+
+## 📊 Monitoring and Logging (future)
+
+* It must be possible to capture errors and unexpected events using observability tools (e.g., **Firebase Crashlytics**, **Sentry**).
+* Local logs should only be generated in debug mode, with a scheduled cleanup option.
+* Logs must **never include sensitive user data**.
+
