@@ -1,97 +1,102 @@
-# Desenho Arquitetural
+# 🧱 Architectural Design
 
-Este documento descreve a arquitetura de software adotada no projeto **Serene Soul**, baseada em **DDD (Domain-Driven Design)**, com foco em organização por responsabilidades, manutenibilidade e funcionamento **offline-first**.
-
-
-## 🧱 Visão Geral
-
-O app utiliza uma arquitetura baseada em camadas, separando claramente as responsabilidades entre **interface**, **domínio**, **regras de negócio**, **infraestrutura** e **injeção de dependências**.
-
-A comunicação entre as camadas ocorre de forma unidirecional, favorecendo testes e escalabilidade.
+This document describes the software architecture adopted for the **Serene Soul** project, based on **DDD (Domain-Driven Design)**, with a focus on responsibility separation, maintainability, and **offline-first** operation.
 
 
 
-## 🧩 Camadas da Arquitetura
+## 🧱 Overview
 
-UI (presentation) Application (use cases) → Domain (entidades, regras) → Infra (implementações locais) → Main (injeção de dependência)
+The app uses a layered architecture, clearly separating responsibilities between **interface**, **domain**, **business rules**, **infrastructure**, and **dependency injection**.
 
-
-### 1. `presentation/` – Interface do Usuário
-
-- Contém os widgets, telas (`pages`), `hooks`, `layouts` e `components` reutilizáveis.
-- Não contém lógica de negócio.
-- Composta por:
-  - `pages/`: telas como Diário, Apoio, Login, etc.
-  - `hooks/`: lógicas reutilizáveis (ex: useUser, useSync).
-  - `components/`: ícones, enums, campos, blocos visuais.
-  - `layouts/`: estrutura de telas (scaffold, drawer, etc).
+Communication between layers is unidirectional, promoting testability and scalability.
 
 
 
-### 2. `application/` – Casos de Uso
+## 🧩 Architecture Layers
 
-- Define os **use cases**: orquestram regras de negócio e acessos aos dados.
-- Também define os **protocolos (interfaces)** dos repositórios esperados.
-- Exemplo: `SaveEmotionUseCase` chama `IEmotionRepository.save()`.
+UI (presentation) → Application (use cases) → Domain (entities, rules) → Infra (local implementations) → Main (dependency injection)
 
 
-### 3. `domain/` – Entidades e Regras de Negócio
+### 1. `presentation/` – User Interface
 
-- Define as **entidades puras** como `User`, `EmotionLog`, `Quote`, etc.
-- Contém validações e lógicas centrais do domínio.
-- Protocolos para comunicação entre camadas (ex: props de contextos).
-
-
-### 4. `infra/` – Implementações Técnicas
-
-- Implementa os protocolos definidos em `application`.
-- Aqui estarão:
-  - `storage/`: uso de Hive, SharedPreferences ou WatermelonDB (alternativa).
-  - `http/`: caso haja sincronização com servidor no futuro.
-  - `utils/`: funções auxiliares (ex: formatadores, enums).
-  - `cache/`: controle de dados temporários ou persistência local.
-
-
-### 5. `main/` – Injeção de Dependências
-
-- Fábricas de telas, repositórios e casos de uso.
-- Inicialização do app.
-- Decorações e bindings globais (como reações ao login/logout, eventos de erro, etc).
+- Contains widgets, screens (`pages`), `hooks`, `layouts`, and reusable `components`.
+- Does **not** contain business logic.
+- Includes:
+  - `pages/`: screens like Diary, Support, Login, etc.
+  - `hooks/`: reusable logic (e.g., useUser, useSync).
+  - `components/`: icons, enums, fields, visual blocks.
+  - `layouts/`: screen structures (scaffold, drawer, etc).
 
 
 
-## 📦 Exemplo de Fluxo Offline
+### 2. `application/` – Use Cases
 
-🟢 Usuário preenche o Diário de Emoções →  
-🟢 `SaveEmotionUseCase` é chamado →  
-🟢 Usa `EmotionRepositoryLocal` (Hive ou SQLite) →  
-🟢 Armazena localmente →  
-🟢 (Futuramente: sincroniza com backend quando online).
-
----
-
-## 🧠 Observações
-
-- A arquitetura permite que a **regra de negócio funcione mesmo offline**, com persistência local e comportamento previsível.
-- No futuro, um **repositório híbrido** pode ser criado:
-  - `EmotionRepositorySync` que tenta salvar no backend e faz fallback para local.
-- Essa estrutura também favorece testes em todas as camadas (domínio, usecase, UI isolada).
+- Defines the **use cases**: orchestrate domain rules and data access.
+- Also defines the expected **repository protocols (interfaces)**.
+- Example: `SaveEmotionUseCase` calls `IEmotionRepository.save()`.
 
 
-## 🔌 Comparativo: Flutter Offline vs Backend
 
-| Aspecto                | Backend Tradicional        | Flutter Offline (Dart)     |
-|------------------------|----------------------------|----------------------------|
-| API REST externa       | Requisições HTTP           | Pode não existir           |
-| Banco de dados         | PostgreSQL, Mongo, etc.    | Hive, SQLite, Watermelon   |
-| Casos de uso           | No backend                 | No próprio app (Dart)      |
-| Autenticação           | JWT, OAuth                 | Local ou Firebase Auth     |
-| Entidades              | Compartilhadas via DTOs    | Criadas em Dart (domain)   |
+### 3. `domain/` – Entities and Business Rules
 
----
+- Defines **pure entities** like `User`, `EmotionLog`, `Quote`, etc.
+- Contains validations and core domain logic.
+- Protocols for cross-layer communication (e.g., context props).
 
-## 🧭 Próximos passos
 
-- Definir o(s) pacote(s) ideal(is) para persistência offline: `Hive`, `WatermelonDB` (via plugin), `ObjectBox`, `Isar`.
-- Criar os primeiros repositórios com fake data/local para testes de fluxo.
-- Considerar sincronização posterior com backend via `supabase`, `firebase` ou REST customizado.
+
+### 4. `infra/` – Technical Implementations
+
+- Implements protocols defined in `application`.
+- Includes:
+  - `storage/`: Hive, SharedPreferences or WatermelonDB usage.
+  - `http/`: future use for server synchronization.
+  - `utils/`: helper functions (e.g., formatters, enums).
+  - `cache/`: temporary data control or local persistence.
+
+
+
+### 5. `main/` – Dependency Injection
+
+- Factories for screens, repositories, and use cases.
+- App initialization.
+- Global bindings and decorators (e.g., login/logout reactions, error events).
+
+
+
+## 📦 Example Offline Flow
+
+🟢 User fills out the Emotion Diary →  
+🟢 `SaveEmotionUseCase` is called →  
+🟢 Uses `EmotionRepositoryLocal` (Hive or SQLite) →  
+🟢 Saves locally →  
+🟢 (Future: syncs with backend when online)
+
+
+
+## 🧠 Notes
+
+- This architecture ensures that **business logic works offline**, with local persistence and predictable behavior.
+- In the future, a **hybrid repository** can be created:
+  - `EmotionRepositorySync`, which tries to save remotely and falls back to local.
+- The structure also favors **testing in all layers** (domain, use case, isolated UI).
+
+
+
+## 🔌 Comparison: Flutter Offline vs Backend
+
+| Aspect                  | Traditional Backend          | Flutter Offline (Dart)     |
+|-------------------------|------------------------------|----------------------------|
+| External REST API       | HTTP requests                | Might not exist            |
+| Database                | PostgreSQL, Mongo, etc.      | Hive, SQLite, Watermelon   |
+| Use cases               | On the backend               | On the app (Dart)          |
+| Authentication          | JWT, OAuth                   | Local or Firebase Auth     |
+| Entities                | Shared via DTOs              | Created in Dart (domain)   |
+
+
+
+## 🧭 Next Steps
+
+- Define the best offline persistence package: `Hive`, `WatermelonDB` (via plugin), `ObjectBox`, `Isar`.
+- Create initial local/fake repositories to test flows.
+- Consider future synchronization with backend via `supabase`, `firebase`, or custom REST APIs.
