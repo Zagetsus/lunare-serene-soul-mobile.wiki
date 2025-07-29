@@ -21,7 +21,7 @@ Framework principal para desenvolvimento do app, escolhido por permitir:
   - Paradigmas funcional e orientado a objetos;
   - Execução local de lógica de negócio (**DDD client-side**).
 
----
+
 
 ## Arquitetura
 
@@ -38,19 +38,20 @@ Framework principal para desenvolvimento do app, escolhido por permitir:
 
 ## 📦 Principais Pacotes
 
-| Pacote                     | Finalidade                                                                 |
-|----------------------------|---------------------------------------------------------------------------|
-| `riverpod` ou `flutter_bloc` | Gerenciamento de estado (a definir pela evolução do projeto)              |
-| `dio`                      | Requisições HTTP e interceptadores (uso futuro com sincronização)        |
-| `isar`, `hive`, ou `objectbox` | Armazenamento local estruturado, persistente e seguro                    |
-| `flutter_secure_storage`   | Armazenar dados sensíveis com criptografia (ex: tokens, diários privados) |
-| `flutter_local_notifications` | Notificações locais e lembretes                                         |
-| `go_router`                | Navegação declarativa e tipada                                            |
-| `intl`                     | Suporte a localização e formatação de datas                               |
-| `equatable`                | Comparação segura de objetos para blocos ou estados                       |
-| `connectivity_plus`        | Verificação do status de internet e ações em modo offline                 |
+| Pacote                         | Finalidade                                                                |
+|--------------------------------|---------------------------------------------------------------------------|
+| `riverpod` ou `flutter_bloc`   | Gerenciamento de estado (a definir pela evolução do projeto)              |
+| `dio`                          | Requisições HTTP e interceptadores (uso futuro com sincronização)         |
+| `isar`, `hive`, ou `objectbox` | Armazenamento local estruturado, persistente e seguro                     |
+| `flutter_secure_storage`       | Armazenar dados sensíveis com criptografia (ex: tokens, diários privados) |
+| `flutter_local_notifications`  | Notificações locais e lembretes                                           |
+| `go_router`                    | Navegação declarativa e tipada                                            |
+| `intl`                         | Suporte a localização e formatação de datas                               |
+| `equatable`                    | Comparação segura de objetos para blocos ou estados                       |
+| `connectivity_plus`            | Verificação do status de internet e ações em modo offline                 |
+| `flutter_localizations`        | Suporte à tradução e internacionalização da interface                     |
 
----
+
 
 ## 📂 Armazenamento Offline
 
@@ -59,6 +60,16 @@ Framework principal para desenvolvimento do app, escolhido por permitir:
   - Alternativas: **Hive**, **ObjectBox**, ou **WatermelonDB** (via bridge).
 - Dados como registros emocionais, frases e conteúdos educativos são salvos e carregados diretamente do dispositivo.
 - Planeja-se implementar mecanismo de **sincronização posterior** com backend remoto.
+
+
+
+## 🌍 Internacionalização (i18n)
+
+- O app será preparado para múltiplos idiomas desde o início.
+- Será utilizado o pacote `flutter_localizations` em conjunto com `intl`.
+- Os textos serão organizados em arquivos `.arb` com chaves nomeadas por contexto (ex: `home.title`, `diary.save_button`).
+- A tradução será automatizada conforme o idioma do sistema do usuário, com suporte manual futuro.
+- Inicialmente, o app será lançado em **Português (pt-BR)** com plano de expansão para **Inglês (en-US)** e **Espanhol (es-ES)**.
 
 
 ## 🧪 Testes
