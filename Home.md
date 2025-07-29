@@ -1,1 +1,50 @@
-Welcome to the lunare-serene-soul-mobile wiki!
+# 🧘 Serene Soul
+Aplicativo mobile construído em **Flutter** para auxiliar pessoas com ansiedade, depressão e outras dificuldades emocionais, através de ferramentas como diário emocional, conteúdos de apoio e acesso facilitado a ajuda especializada.
+
+## 🎯 Objetivo
+Este documento tem como objetivo apresentar as motivações, estrutura e tecnologias utilizadas no desenvolvimento do app **Serene Soul**.
+
+O projeto tem como missão criar uma solução **acessível**, **segura** e **modular** para saúde mental, permitindo que usuários registrem seus sentimentos, busquem apoio e acompanhem sua jornada emocional.
+
+### FOCO PRINCIPAL:
+- Arquitetura escalável com DDD
+- Qualidade de código e testabilidade
+- Organização de código por camadas e responsabilidades
+- Facilidade de manutenção e extensibilidade
+
+
+## 🧩 Escopo
+
+### O projeto contempla inicialmente:
+
+- 📔 **Diário de Emoções**: Registro de humor diário com contexto (emoção, pessoas envolvidas, clima, saúde, etc.).
+- 🧠 **Sessão de Apoio**: Informações educativas sobre depressão e ansiedade.
+- 💬 **Inspiração**: Frases reflexivas e motivacionais.
+- 📞 **Ajuda Profissional**: Integração com canais como o CVV.
+- 👤 **Autenticação**: Login e cadastro simples com e-mail e senha.
+
+
+## 📚 Especificações
+
+Documento | Link
+-- | --
+✅ Requisitos Não Funcionais | Detalha os critérios de performance, usabilidade e segurança
+✅ Tecnologias Utilizadas | Lista as libs, padrões, stacks e ferramentas
+✅ Modelo Inicial de Dados | Diagrama da estrutura de entidades no app
+✅ Desenho Arquitetural | Estrutura em camadas baseada em DDD
+🛠️ Análise Técnica Inicial | Detalhamento da abordagem e soluções planejadas
+
+---
+
+## 🔁 Ciclo de Vida do Software
+
+| Fase                                                          | Link |
+| ------------------------------------------------------------- | ---- |
+| 📌 [Levantamento de Requisitos](./Levantamento-de-Requisitos) | Clique aqui |
+| 🔍 [Análise de Requisitos](./Analise-de-Requisitos)           | Clique aqui |
+| 🏗️ [Projeto e Design](./Projeto)                             | Clique aqui |
+| 💻 [Implementação](./Implementacao)                           | Clique aqui |
+| 🧪 [Testes](./Testes)                                         | Clique aqui |
+| 🔧 [Manutenção](./Manutencao)                                 | Clique aqui |
+
+
