@@ -3,78 +3,102 @@
 Este documento descreve as tecnologias, bibliotecas e ferramentas adotadas no desenvolvimento do app **Serene Soul**, bem como as boas práticas de engenharia de software aplicadas ao projeto.
 
 
-##  Flutter
+
+## Flutter
 
 Framework principal para desenvolvimento do app, escolhido por permitir:
 
 - Desenvolvimento **multiplataforma (Android/iOS)** com uma única base de código.
 - Excelente performance nativa.
-- Comunidade ativa e vasta gama de pacotes.
-- UI moderna e responsiva.
+- Ampla comunidade e suporte a pacotes modernos.
+- UI responsiva e personalizável com alto controle visual.
 
 
 ## Linguagem
 
-- **Dart**: linguagem moderna e enxuta utilizada pelo Flutter, com suporte a orientação a objetos, null safety e programação funcional.
+- **Dart**: Linguagem moderna, enxuta e expressiva, com:
+  - Suporte a **null safety**;
+  - Paradigmas funcional e orientado a objetos;
+  - Execução local de lógica de negócio (**DDD client-side**).
+
+---
+
+## Arquitetura
+
+- Baseada em **DDD (Domain-Driven Design)** adaptado para client offline:
+  - `application/`: Casos de uso e contratos entre camadas.
+  - `domain/`: Entidades e regras puras de negócio.
+  - `infra/`: Implementações de cache, armazenamento, http e utilitários.
+  - `main/`: Injeção de dependências e inicialização do app.
+  - `presentation/`: Interface do usuário (UI), componentes, hooks e layouts.
+
+- Comunicação **unidirecional** entre camadas.
+- Permite funcionamento completo **sem backend remoto** (offline-first).
 
 
-## 📁 Arquitetura
+## 📦 Principais Pacotes
 
-- **DDD (Domain-Driven Design)**: estrutura modularizada com separação clara de responsabilidades:
-  - `application`: casos de uso e protocolos
-  - `domain`: regras de negócio e entidades
-  - `infra`: serviços de cache, rede, utilitários
-  - `main`: injeção de dependências
-  - `presentation`: UI, layouts, hooks e páginas
+| Pacote                     | Finalidade                                                                 |
+|----------------------------|---------------------------------------------------------------------------|
+| `riverpod` ou `flutter_bloc` | Gerenciamento de estado (a definir pela evolução do projeto)              |
+| `dio`                      | Requisições HTTP e interceptadores (uso futuro com sincronização)        |
+| `isar`, `hive`, ou `objectbox` | Armazenamento local estruturado, persistente e seguro                    |
+| `flutter_secure_storage`   | Armazenar dados sensíveis com criptografia (ex: tokens, diários privados) |
+| `flutter_local_notifications` | Notificações locais e lembretes                                         |
+| `go_router`                | Navegação declarativa e tipada                                            |
+| `intl`                     | Suporte a localização e formatação de datas                               |
+| `equatable`                | Comparação segura de objetos para blocos ou estados                       |
+| `connectivity_plus`        | Verificação do status de internet e ações em modo offline                 |
 
+---
 
-## 🧰 Principais Pacotes
+## 📂 Armazenamento Offline
 
-| Pacote | Finalidade |
-|--------|------------|
-| `flutter_bloc` ou `riverpod` | Gerenciamento de estado (a definir conforme evolução) |
-| `dio` | Requisições HTTP com interceptadores |
-| `hive` ou `shared_preferences` | Armazenamento local (offline) |
-| `flutter_secure_storage` | Armazenar dados sensíveis (ex: token, diário offline criptografado) |
-| `flutter_local_notifications` | Notificações locais e lembretes |
-| `firebase_crashlytics` (futuro) | Monitoramento e logs de erro |
-| `go_router` | Navegação declarativa moderna |
-| `intl` | Suporte à internacionalização e formatação de datas |
-| `equatable` | Comparações seguras de objetos (em states/events) |
+- O app funciona com modelo **offline-first**, onde os dados são armazenados localmente com:
+  - **Isar** (preferência atual): leve, rápido e suportando consultas complexas.
+  - Alternativas: **Hive**, **ObjectBox**, ou **WatermelonDB** (via bridge).
+- Dados como registros emocionais, frases e conteúdos educativos são salvos e carregados diretamente do dispositivo.
+- Planeja-se implementar mecanismo de **sincronização posterior** com backend remoto.
 
 
 ## 🧪 Testes
 
-- `flutter_test`: para testes unitários e de widget.
-- `mockito` ou `mocktail`: para mocks de dependências.
-- `integration_test`: para testes de fluxo de tela.
+- `flutter_test`: para testes unitários e de widgets.
+- `mocktail` ou `mockito`: para mocks de serviços e repositórios.
+- `integration_test`: testes de ponta a ponta (fluxo de telas).
+- Cobertura de **no mínimo 80% da lógica de negócio**.
 
 
 ## 🎨 Design System
 
-- Estilo visual minimalista e calmo (preto, branco e cinza).
-- Ícones ilustrativos vetoriais (estilo flat line).
-- Tipografia clara (preferência por fontes Google Fonts como `Nunito` ou `Lato`).
-- Emojis e ilustrações auxiliam no reconhecimento emocional.
+- Visual **calmo e minimalista**, com foco em acessibilidade emocional.
+- Paleta neutra (tons de preto, branco e cinza) com ícones flat ilustrativos.
+- Fontes com alta legibilidade: **Lato**, **Nunito**, ou similares.
+- Elementos visuais reforçam emoções e tornam a navegação leve.
+
 
 
 ## 🧼 Qualidade e Lint
 
 - `very_good_analysis` ou `flutter_lints` para enforce de boas práticas.
-- Padrões de código alinhados ao Clean Code.
-- Diretórios organizados por domínio e responsabilidade.
+- Aplicação dos princípios de **Clean Code**, SOLID e modularização.
+- Nomenclatura padronizada, tipagem segura e código documentado.
 
 
-## ⚙️ Ferramentas Adicionais
 
-- Git + GitHub com GitHub Wiki para documentação.
-- GitHub Projects ou Issues para rastrear tarefas e progresso.
-- GitHub Actions (futuro): pipeline CI/CD para build, testes e deploy.
+## ⚙️ Ferramentas de Suporte
+
+- **Git + GitHub**: versionamento, colaboração e organização.
+- **GitHub Wiki**: documentação técnica contínua.
+- **GitHub Projects**: acompanhamento de tarefas e progresso.
+- **GitHub Actions** (futuro): CI/CD para testes, builds e releases automatizados.
+
 
 
 ## 🧩 Possibilidades Futuras
 
-- Firebase Auth para autenticação.
-- Firebase Cloud Firestore para sync de dados e escalabilidade.
-- Notificações push (OneSignal ou Firebase Messaging).
-- Integração com IA ou ChatBot para escuta ativa no app.
+- **Firebase Auth**: login com provedores seguros (Google, Apple, etc).
+- **Firebase Firestore** ou **Supabase**: backend para sincronização de dados.
+- **Push Notifications**: via OneSignal ou Firebase Messaging.
+- **ChatBot / IA**: ferramenta de escuta emocional ou interação inteligente.
+- **Backup em nuvem**: para preservar dados em caso de reinstalação.
