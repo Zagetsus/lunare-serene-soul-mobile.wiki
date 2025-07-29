@@ -1,89 +1,88 @@
-# 🗃️ Modelo Inicial de Dados
+# 🗃️ Initial Data Model
 
-Este documento apresenta a estrutura inicial de dados do app **Serene Soul**, com base nos fluxos principais já desenhados no protótipo.
+This document presents the initial data structure of the **Serene Soul** app, based on the main flows already outlined in the prototype.
 
-As entidades foram modeladas com foco em modularidade, simplicidade e possibilidade de expansão futura.
-
-
-
-## 🧍 Usuário (`users`)
-
-Representa a pessoa usuária do aplicativo.
-
-| Campo          | Tipo         | Descrição                         |
-|----------------|--------------|-----------------------------------|
-| id             | String (UUID) | Identificador único               |
-| name           | String        | Nome completo                     |
-| email          | String        | E-mail único                      |
-| passwordHash   | String        | Senha criptografada               |
-| createdAt      | DateTime      | Data de criação da conta          |
-| updatedAt      | DateTime      | Última atualização da conta       |
+Entities were modeled with a focus on modularity, simplicity, and future scalability.
 
 
+## 🧍 User (`Users`)
 
-## 📔 Diário de Emoções (`emotion_log`)
+Represents the person using the application.
 
-Registra como o usuário está se sentindo em um determinado dia.
-
-| Campo          | Tipo          | Descrição                                                  |
-|----------------|---------------|------------------------------------------------------------|
-| id             | String (UUID) | Identificador único                                        |
-| userId         | String (FK)   | Referência ao usuário                                      |
-| date           | Date          | Data do registro                                           |
-| mood           | Enum          | Emoção geral (ex: Muito triste, Triste, Neutro, Feliz...) |
-| emotion        | String        | Descrição livre sobre o sentimento                         |
-| people         | String        | Pessoas envolvidas (texto livre ou tags)                   |
-| weather        | String        | Tempo (ensolarado, nublado...)                             |
-| meal           | String        | Refeições marcantes                                         |
-| hobby          | String        | Atividades realizadas (ex: filme, caminhada...)            |
-| health         | String        | Situação de saúde (ex: remédio, consulta, dor)             |
-| createdAt      | DateTime      | Data de criação                                            |
+| Field         | Type          | Description                    |
+|---------------|---------------|--------------------------------|
+| id            | String (UUID) | Unique identifier              |
+| name          | String        | Full name                      |
+| email         | String        | Unique email                   |
+| passwordHash  | String        | Encrypted password             |
+| createdAt     | DateTime      | Account creation date          |
+| updatedAt     | DateTime      | Last account update date       |
 
 
 
-## 🧠 Conteúdo de Apoio (`support_content`)
+## 📔 Emotion Log (`EmotionLog`)
 
-Representa os textos educativos sobre depressão, ansiedade, dicas e sintomas.
+Records how the user is feeling on a given day.
 
-| Campo        | Tipo          | Descrição                            |
-|--------------|---------------|----------------------------------------|
-| id           | String (UUID) | Identificador único                    |
-| type         | Enum          | Tipo: `DEPRESSION`, `ANXIETY` ou `TIP` |
-| title        | String        | Título do conteúdo                     |
-| description  | Text          | Texto explicativo                      |
-| createdAt    | DateTime      | Data de inclusão no sistema            |
-
-
-
-## 💬 Frases Inspiradoras (`inspiration_quote`)
-
-Frases para exibir na tela inicial e na aba "Inspira".
-
-| Campo       | Tipo          | Descrição               |
-|-------------|---------------|-------------------------|
-| id          | String (UUID) | Identificador único     |
-| text        | String        | Texto da frase          |
-| author      | String        | (opcional) Autor da frase |
-| createdAt   | DateTime      | Data de criação         |
+| Field         | Type          | Description                                                  |
+|---------------|---------------|--------------------------------------------------------------|
+| id            | String (UUID) | Unique identifier                                            |
+| userId        | String (FK)   | Reference to the user                                        |
+| date          | Date          | Date of the entry                                            |
+| mood          | Enum          | Overall mood (e.g., Very sad, Sad, Neutral, Happy...)        |
+| emotion       | String        | Free description of the feeling                             |
+| people        | String        | People involved (free text or tags)                         |
+| weather       | String        | Weather (sunny, cloudy...)                                  |
+| meal          | String        | Notable meals                                                |
+| hobby         | String        | Activities (e.g., movie, walk...)                           |
+| health        | String        | Health situation (e.g., medication, appointment, pain)      |
+| createdAt     | DateTime      | Date of creation                                             |
 
 
 
-## 📞 Canal de Ajuda (`help_resource`)
+## 🧠 Support Content (`SupportContent`)
 
-Representa recursos de ajuda como o CVV.
+Represents educational texts about depression, anxiety, tips, and symptoms.
 
-| Campo       | Tipo          | Descrição                       |
-|-------------|---------------|---------------------------------|
-| id          | String (UUID) | Identificador único             |
-| name        | String        | Nome da instituição (ex: CVV)   |
-| description | Text          | Descrição resumida              |
-| phone       | String        | Telefone de contato             |
-| link        | String        | Link para chat ou site          |
-| createdAt   | DateTime      | Data de inclusão                |
-
+| Field        | Type          | Description                               |
+|--------------|---------------|-------------------------------------------|
+| id           | String (UUID) | Unique identifier                         |
+| type         | Enum          | Type: `DEPRESSION`, `ANXIETY`, or `TIP`   |
+| title        | String        | Title of the content                      |
+| description  | Text          | Explanatory text                          |
+| createdAt    | DateTime      | Date of inclusion in the system           |
 
 
-## 📊 Enum: Mood (Estado Emocional)
+
+## 💬 Inspirational Quotes (`InspirationQuote`)
+
+Quotes displayed on the home screen and the "Inspire" tab.
+
+| Field       | Type          | Description              |
+|-------------|---------------|--------------------------|
+| id          | String (UUID) | Unique identifier        |
+| text        | String        | Quote text               |
+| author      | String        | (Optional) Quote author  |
+| createdAt   | DateTime      | Creation date            |
+
+
+
+## 📞 Help Resources (`HelpResource`)
+
+Represents help resources such as suicide prevention lines (e.g., CVV).
+
+| Field       | Type          | Description                          |
+|-------------|---------------|--------------------------------------|
+| id          | String (UUID) | Unique identifier                    |
+| name        | String        | Institution name (e.g., CVV)         |
+| description | Text          | Short description                    |
+| phone       | String        | Contact phone number                 |
+| link        | String        | Link to chat or website              |
+| createdAt   | DateTime      | Date of inclusion                    |
+
+
+
+## 📊 Enum: Mood (Emotional State)
 
 - `VERY_SAD` 😫  
 - `SAD` 😢  
@@ -91,12 +90,10 @@ Representa recursos de ajuda como o CVV.
 - `HAPPY` 🙂  
 - `VERY_HAPPY` 😄  
 
----
-
-## 💡 Observações
-
-- Os dados do diário podem ser salvos **offline** primeiro e sincronizados com backend futuramente.
-- Campos como `emotion`, `people`, `meal` etc. são inicialmente livres, mas podem ser normalizados para filtros e dashboards no futuro.
-- O uso de enums padronizados facilita visualização e análise (ex: média de humor semanal).
 
 
+## 💡 Notes
+
+- Diary data can be saved **offline first** and later synchronized with a backend.
+- Fields like `emotion`, `people`, `meal`, etc., are initially free-form but can be normalized later for filters and dashboards.
+- Using standardized enums facilitates visualization and analysis (e.g., weekly mood averages).
