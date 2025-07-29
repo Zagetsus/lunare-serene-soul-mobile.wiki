@@ -6,7 +6,7 @@ Este documento tem como objetivo apresentar as motivações, estrutura e tecnolo
 
 O projeto tem como missão criar uma solução **acessível**, **segura** e **modular** para saúde mental, permitindo que usuários registrem seus sentimentos, busquem apoio e acompanhem sua jornada emocional.
 
-### FOCO PRINCIPAL:
+### Foco Principal:
 - Arquitetura escalável com DDD
 - Qualidade de código e testabilidade
 - Organização de código por camadas e responsabilidades
