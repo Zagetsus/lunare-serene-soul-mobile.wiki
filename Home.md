@@ -36,15 +36,16 @@ O projeto tem como missão criar uma solução **acessível**, **segura** e **mo
 
 ---
 
-## 🔁 Ciclo de Vida do Software
+## 🌀 Ciclo de Vida do Software
 
-| Fase                                                          | Link |
-| ------------------------------------------------------------- | ---- |
-| 📌 [Levantamento de Requisitos](./Levantamento-de-Requisitos) | Clique aqui |
-| 🔍 [Análise de Requisitos](./Analise-de-Requisitos)           | Clique aqui |
-| 🏗️ [Projeto e Design](./Projeto)                              | Clique aqui |
-| 💻 [Implementação](./Implementacao)                           | Clique aqui |
-| 🧪 [Testes](./Testes)                                         | Clique aqui |
-| 🔧 [Manutenção](./Manutencao)                                 | Clique aqui |
+| 🧩 Fase                                                   | 📄 Descrição                                                                   |
+|-----------------------------------------------------------|--------------------------------------------------------------------------------|
+| 🔧 [Levantamento de Requisitos](./Requirements-Gathering) | Identificação das necessidades iniciais do público e funcionalidades esperadas.|
+| 🔍 [Análise de Requisitos](./Requirements-Analysis)       | Organização dos requisitos funcionais por módulos e foco no MVP.               |
+| 🧠 [Projeto e Design](./Project-and-Design)               | Definição visual, fluxos e lógica de UX para as telas e interações.            |
+| 💻 [Implementação](./Implementation)                      | Estratégia de codificação, estrutura de pastas e práticas aplicadas.           |
+| 🧪 [Testes](./Software-Testing)                           | Abordagem de testes unitários, em camadas e cobertura de funcionalidades.      |
+| 🔄 [Manutenção](./Maintenance)                            | Estratégia para evolução contínua do app, refatorações e suporte técnico.      |
+
 
 
