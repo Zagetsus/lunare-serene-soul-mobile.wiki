@@ -1,85 +1,85 @@
-# Análise Técnica Inicial
+# 🧪 Initial Technical Analysis
 
-Esta análise apresenta os principais direcionamentos técnicos tomados no início do projeto **Serene Soul**, justificando as escolhas arquiteturais, ferramentas utilizadas e abordagens pensadas para garantir escalabilidade, qualidade e manutenibilidade.
-
-
-
-## 🧱 Arquitetura Definida
-
-Foi adotado o padrão **DDD (Domain-Driven Design)** adaptado para aplicações mobile com **funcionamento offline**.
-
-A arquitetura é dividida em cinco camadas principais:
-
-- `presentation`: UI, componentes, layouts e lógica de tela.
-- `application`: casos de uso e contratos (protocolos).
-- `domain`: entidades e regras de negócio puras.
-- `infra`: armazenamento local, serviços HTTP, cache, etc.
-- `main`: ponto de entrada e injeção de dependências.
-
-Essa separação permite:
-
-- Maior testabilidade
-- Substituição de tecnologias (ex: Hive por Isar) com baixo impacto
-- Melhor leitura e manutenção do código
-- Expansão futura para sincronização com backend
+This analysis outlines the main technical decisions taken at the beginning of the **Serene Soul** project, justifying the architectural choices, tools used, and strategies designed to ensure scalability, quality, and maintainability.
 
 
 
-## 🧰 Estratégia Offline-First
+## 🧱 Defined Architecture
 
-- O app será 100% funcional mesmo **sem internet**.
-- Os dados do usuário (como registros emocionais) serão armazenados localmente utilizando banco de dados como **Isar**.
-- A sincronização com backend poderá ser implementada futuramente, utilizando estratégias como repositórios híbridos.
+The chosen architecture follows the **DDD (Domain-Driven Design)** pattern, adapted for mobile applications with **offline-first** behavior.
 
+The structure is divided into five main layers:
 
+- `presentation`: UI, components, layouts, and screen logic.
+- `application`: use cases and contracts (protocols).
+- `domain`: pure entities and business rules.
+- `infra`: local storage, HTTP services, cache, etc.
+- `main`: app entry point and dependency injection.
 
-## 🔐 Segurança Local
+This separation enables:
 
-- Dados sensíveis (como textos do diário) serão armazenados de forma criptografada com `flutter_secure_storage` e/ou proteção via `Isar` encriptado.
-- Não serão utilizados dados críticos em cache simples.
-- Toda autenticação, mesmo que local, seguirá boas práticas (hash de senha, validações, etc).
-
-
-
-## 🌐 Internacionalização
-
-- Toda a interface será preparada para **i18n** desde o início, utilizando `flutter_localizations` e arquivos `.arb`.
-- O idioma do sistema será detectado automaticamente.
-- Traduções futuras incluirão inglês e espanhol.
+- Improved testability  
+- Easy technology replacement (e.g., swapping Hive for Isar)  
+- Better code readability and maintainability  
+- Future expansion for backend synchronization  
 
 
 
-## 🧪 Qualidade e Testes
+## 🧰 Offline-First Strategy
 
-- Será aplicada cobertura de testes superior a **80%** nas camadas `domain` e `application`.
-- Serão utilizados:
-  - `flutter_test` para testes unitários e widgets
-  - `integration_test` para testes de fluxo
-  - `mocktail` para mocks de serviços e repositórios
+- The app will be fully functional even **without internet**.
+- User data (such as emotion logs) will be stored locally using a database like **Isar**.
+- Backend synchronization may be implemented later using hybrid repository strategies.
 
 
 
-## ⚙️ Ferramentas e Organização
+## 🔐 Local Security
 
-- O projeto será mantido no **GitHub**, utilizando:
-  - **GitHub Wiki** para documentação técnica
-  - **GitHub Projects** para gerenciamento de tarefas
-  - **GitHub Actions** (futuro) para CI/CD
-
-
-
-## 🔄 Futuras Integrações
-
-- Autenticação por **Firebase Auth** ou similar
-- Backend escalável com **Firestore** ou **Supabase**
-- Notificações push com **OneSignal** ou **Firebase Messaging**
-- Backup em nuvem de dados emocionais e preferências
+- Sensitive data (e.g., diary entries) will be encrypted using `flutter_secure_storage` and/or encrypted `Isar`.
+- No critical data will be stored in plain cache.
+- All authentication, even local, will follow best practices (password hashing, validations, etc.).
 
 
 
-## 📌 Conclusão
+## 🌐 Internationalization
 
-A abordagem adotada para o Serene Soul visa equilibrar simplicidade, segurança, organização e qualidade de código desde o início.  
-A arquitetura baseada em DDD com foco offline permite escalar o projeto sem reestruturar o core da aplicação.
+- The entire interface will be prepared for **i18n** from the beginning using `flutter_localizations` and `.arb` files.
+- The system language will be detected automatically.
+- Future translations will include English and Spanish.
 
-Esta análise será revisitada à medida que o projeto evolui.
+
+
+## 🧪 Quality and Testing
+
+- A minimum of **80% test coverage** will be enforced in the `domain` and `application` layers.
+- The following tools will be used:
+  - `flutter_test` for unit and widget tests
+  - `integration_test` for flow/end-to-end tests
+  - `mocktail` for mocking services and repositories
+
+
+
+## ⚙️ Tools and Organization
+
+- The project will be hosted on **GitHub**, using:
+  - **GitHub Wiki** for technical documentation
+  - **GitHub Projects** for task tracking and management
+  - **GitHub Actions** (in the future) for CI/CD pipelines
+
+
+
+## 🔄 Future Integrations
+
+- Authentication via **Firebase Auth** or equivalent
+- Scalable backend using **Firestore** or **Supabase**
+- Push notifications via **OneSignal** or **Firebase Messaging**
+- Cloud backup of emotional data and user preferences
+
+
+
+## 📌 Conclusion
+
+The chosen approach for Serene Soul aims to balance simplicity, security, structure, and code quality from the very beginning.  
+The DDD-based, offline-first architecture allows the project to scale without having to restructure the application’s core.
+
+This analysis will be revisited as the project evolves.
