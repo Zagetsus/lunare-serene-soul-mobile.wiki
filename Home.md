@@ -28,11 +28,11 @@ O projeto tem como missão criar uma solução **acessível**, **segura** e **mo
 
 Documento | Link
 -- | --
-✅ Requisitos Não Funcionais | Detalha os critérios de performance, usabilidade e segurança
-✅ Tecnologias Utilizadas | Lista as libs, padrões, stacks e ferramentas
-✅ Modelo Inicial de Dados | Diagrama da estrutura de entidades no app
-✅ Desenho Arquitetural | Estrutura em camadas baseada em DDD
-🛠️ Análise Técnica Inicial | Detalhamento da abordagem e soluções planejadas
+✅ [Requisitos Não Funcionais](https://github.com/Zagetsus/lunare-serene-soul-mobile/wiki/Non%E2%80%90Functional-Requirements) | Detalha os critérios de performance, usabilidade e segurança
+✅ [Tecnologias Utilizadas](https://github.com/Zagetsus/lunare-serene-soul-mobile/wiki/Technologies-Used) | Lista as libs, padrões, stacks e ferramentas
+✅ [Modelo Inicial de Dados](https://github.com/Zagetsus/lunare-serene-soul-mobile/wiki/Initial-Data-Model) | Diagrama da estrutura de entidades no app
+✅ [Desenho Arquitetural](https://github.com/Zagetsus/lunare-serene-soul-mobile/wiki/Architectural-Drawing) | Estrutura em camadas baseada em DDD
+🛠️ [Análise Técnica Inicial](https://github.com/Zagetsus/lunare-serene-soul-mobile/wiki/Initial-Technical-Analysis) | Detalhamento da abordagem e soluções planejadas
 
 ---
 
@@ -42,7 +42,7 @@ Documento | Link
 | ------------------------------------------------------------- | ---- |
 | 📌 [Levantamento de Requisitos](./Levantamento-de-Requisitos) | Clique aqui |
 | 🔍 [Análise de Requisitos](./Analise-de-Requisitos)           | Clique aqui |
-| 🏗️ [Projeto e Design](./Projeto)                             | Clique aqui |
+| 🏗️ [Projeto e Design](./Projeto)                              | Clique aqui |
 | 💻 [Implementação](./Implementacao)                           | Clique aqui |
 | 🧪 [Testes](./Testes)                                         | Clique aqui |
 | 🔧 [Manutenção](./Manutencao)                                 | Clique aqui |
