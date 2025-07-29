@@ -1,115 +1,119 @@
-# Tecnologias Utilizadas
+# Technologies Used
 
-Este documento descreve as tecnologias, bibliotecas e ferramentas adotadas no desenvolvimento do app **Serene Soul**, bem como as boas práticas de engenharia de software aplicadas ao projeto.
+This document outlines the technologies, libraries, and tools adopted in the development of the **Serene Soul** app, as well as the software engineering best practices applied to the project.
 
 
 
 ## Flutter
 
-Framework principal para desenvolvimento do app, escolhido por permitir:
+The main framework used for app development, chosen for its:
 
-- Desenvolvimento **multiplataforma (Android/iOS)** com uma única base de código.
-- Excelente performance nativa.
-- Ampla comunidade e suporte a pacotes modernos.
-- UI responsiva e personalizável com alto controle visual.
-
-
-## Linguagem
-
-- **Dart**: Linguagem moderna, enxuta e expressiva, com:
-  - Suporte a **null safety**;
-  - Paradigmas funcional e orientado a objetos;
-  - Execução local de lógica de negócio (**DDD client-side**).
+- **Cross-platform development** (Android/iOS) with a single codebase;
+- Excellent native performance;
+- Large community and modern package support;
+- Responsive and customizable UI with high visual control.
 
 
 
-## Arquitetura
+## Language
 
-- Baseada em **DDD (Domain-Driven Design)** adaptado para client offline:
-  - `application/`: Casos de uso e contratos entre camadas.
-  - `domain/`: Entidades e regras puras de negócio.
-  - `infra/`: Implementações de cache, armazenamento, http e utilitários.
-  - `main/`: Injeção de dependências e inicialização do app.
-  - `presentation/`: Interface do usuário (UI), componentes, hooks e layouts.
-
-- Comunicação **unidirecional** entre camadas.
-- Permite funcionamento completo **sem backend remoto** (offline-first).
-
-
-## 📦 Principais Pacotes
-
-| Pacote                         | Finalidade                                                                |
-|--------------------------------|---------------------------------------------------------------------------|
-| `riverpod` ou `flutter_bloc`   | Gerenciamento de estado (a definir pela evolução do projeto)              |
-| `dio`                          | Requisições HTTP e interceptadores (uso futuro com sincronização)         |
-| `isar`, `hive`, ou `objectbox` | Armazenamento local estruturado, persistente e seguro                     |
-| `flutter_secure_storage`       | Armazenar dados sensíveis com criptografia (ex: tokens, diários privados) |
-| `flutter_local_notifications`  | Notificações locais e lembretes                                           |
-| `go_router`                    | Navegação declarativa e tipada                                            |
-| `intl`                         | Suporte a localização e formatação de datas                               |
-| `equatable`                    | Comparação segura de objetos para blocos ou estados                       |
-| `connectivity_plus`            | Verificação do status de internet e ações em modo offline                 |
-| `flutter_localizations`        | Suporte à tradução e internacionalização da interface                     |
+- **Dart**: A modern, concise, and expressive language that offers:
+  - **Null safety** support;
+  - Functional and object-oriented paradigms;
+  - Local execution of business logic (**client-side DDD**).
 
 
 
-## 📂 Armazenamento Offline
+## Architecture
 
-- O app funciona com modelo **offline-first**, onde os dados são armazenados localmente com:
-  - **Isar** (preferência atual): leve, rápido e suportando consultas complexas.
-  - Alternativas: **Hive**, **ObjectBox**, ou **WatermelonDB** (via bridge).
-- Dados como registros emocionais, frases e conteúdos educativos são salvos e carregados diretamente do dispositivo.
-- Planeja-se implementar mecanismo de **sincronização posterior** com backend remoto.
+- Based on **DDD (Domain-Driven Design)** adapted for offline client apps:
+  - `application/`: Use cases and layer contracts;
+  - `domain/`: Entities and pure business rules;
+  - `infra/`: Implementations for cache, storage, http, and utilities;
+  - `main/`: Dependency injection and app initialization;
+  - `presentation/`: UI, components, hooks, and layouts.
 
-
-
-## 🌍 Internacionalização (i18n)
-
-- O app será preparado para múltiplos idiomas desde o início.
-- Será utilizado o pacote `flutter_localizations` em conjunto com `intl`.
-- Os textos serão organizados em arquivos `.arb` com chaves nomeadas por contexto (ex: `home.title`, `diary.save_button`).
-- A tradução será automatizada conforme o idioma do sistema do usuário, com suporte manual futuro.
-- Inicialmente, o app será lançado em **Português (pt-BR)** com plano de expansão para **Inglês (en-US)** e **Espanhol (es-ES)**.
+- **Unidirectional communication** between layers;
+- Fully functional **offline-first** (no remote backend required).
 
 
-## 🧪 Testes
 
-- `flutter_test`: para testes unitários e de widgets.
-- `mocktail` ou `mockito`: para mocks de serviços e repositórios.
-- `integration_test`: testes de ponta a ponta (fluxo de telas).
-- Cobertura de **no mínimo 80% da lógica de negócio**.
+## 📦 Key Packages
+
+| Package                        | Purpose                                                                 |
+|--------------------------------|-------------------------------------------------------------------------|
+| `riverpod` or `flutter_bloc`   | State management (to be defined as project evolves)                    |
+| `dio`                          | HTTP requests and interceptors (future use for synchronization)        |
+| `isar`, `hive`, or `objectbox` | Structured, persistent, and secure local storage                       |
+| `flutter_secure_storage`       | Encrypted storage for sensitive data (e.g., tokens, private journals)  |
+| `flutter_local_notifications`  | Local notifications and reminders                                      |
+| `go_router`                    | Declarative and strongly typed navigation                              |
+| `intl`                         | Localization and date formatting support                               |
+| `equatable`                    | Safe object comparison for blocs or states                             |
+| `connectivity_plus`            | Internet status checking and offline handling                          |
+| `flutter_localizations`        | UI translation and internationalization support                        |
+
+
+
+## 📂 Offline Storage
+
+- The app follows an **offline-first** model, storing data locally with:
+  - **Isar** (currently preferred): lightweight, fast, and supports complex queries;
+  - Alternatives: **Hive**, **ObjectBox**, or **WatermelonDB** (via bridge);
+- Data such as emotional records, inspirational quotes, and educational content is saved and loaded directly from the device;
+- Future plans include implementing **backend data synchronization**.
+
+
+
+## 🌍 Internationalization (i18n)
+
+- The app will support multiple languages from the start;
+- Uses `flutter_localizations` with `intl`;
+- Texts will be organized in `.arb` files with context-based keys (e.g., `home.title`, `diary.save_button`);
+- Translations will be automatically applied based on the system language, with future support for manual selection;
+- Initially launched in **Portuguese (pt-BR)** with plans to expand to **English (en-US)** and **Spanish (es-ES)**.
+
+
+
+## 🧪 Testing
+
+- `flutter_test`: for unit and widget tests;
+- `mocktail` or `mockito`: for mocking services and repositories;
+- `integration_test`: for end-to-end screen flow testing;
+- Targeting **at least 80% business logic coverage**.
+
 
 
 ## 🎨 Design System
 
-- Visual **calmo e minimalista**, com foco em acessibilidade emocional.
-- Paleta neutra (tons de preto, branco e cinza) com ícones flat ilustrativos.
-- Fontes com alta legibilidade: **Lato**, **Nunito**, ou similares.
-- Elementos visuais reforçam emoções e tornam a navegação leve.
+- **Calm and minimalist** visuals, focusing on emotional accessibility;
+- Neutral color palette (black, white, and gray tones) with illustrative flat icons;
+- Highly readable fonts: **Lato**, **Nunito**, or similar;
+- Visual elements reinforce emotional cues and ensure a smooth navigation experience.
 
 
 
-## 🧼 Qualidade e Lint
+## 🧼 Quality and Linting
 
-- `very_good_analysis` ou `flutter_lints` para enforce de boas práticas.
-- Aplicação dos princípios de **Clean Code**, SOLID e modularização.
-- Nomenclatura padronizada, tipagem segura e código documentado.
-
-
-
-## ⚙️ Ferramentas de Suporte
-
-- **Git + GitHub**: versionamento, colaboração e organização.
-- **GitHub Wiki**: documentação técnica contínua.
-- **GitHub Projects**: acompanhamento de tarefas e progresso.
-- **GitHub Actions** (futuro): CI/CD para testes, builds e releases automatizados.
+- `very_good_analysis` or `flutter_lints` to enforce best practices;
+- Adherence to **Clean Code**, SOLID principles, and modular design;
+- Standardized naming, strong typing, and well-documented code.
 
 
 
-## 🧩 Possibilidades Futuras
+## ⚙️ Supporting Tools
 
-- **Firebase Auth**: login com provedores seguros (Google, Apple, etc).
-- **Firebase Firestore** ou **Supabase**: backend para sincronização de dados.
-- **Push Notifications**: via OneSignal ou Firebase Messaging.
-- **ChatBot / IA**: ferramenta de escuta emocional ou interação inteligente.
-- **Backup em nuvem**: para preservar dados em caso de reinstalação.
+- **Git + GitHub**: for version control, collaboration, and organization;
+- **GitHub Wiki**: for continuous technical documentation;
+- **GitHub Projects**: for task tracking and progress monitoring;
+- **GitHub Actions** (future): CI/CD for tests, builds, and automated releases.
+
+
+
+## 🧩 Future Possibilities
+
+- **Firebase Auth**: login with secure providers (Google, Apple, etc.);
+- **Firebase Firestore** or **Supabase**: backend for data synchronization;
+- **Push Notifications**: via OneSignal or Firebase Messaging;
+- **ChatBot / AI**: for emotional listening or intelligent interaction;
+- **Cloud Backup**: to preserve user data after reinstallations.
